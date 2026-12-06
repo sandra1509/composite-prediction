@@ -1,3 +1,15 @@
+import streamlit as st
+import pandas as pd
+import joblib
+import json
+
+# Загружаем модели и данные
+model_modul = joblib.load('model_modul.joblib')
+model_prochnost = joblib.load('model_prochnost.joblib')
+
+with open('columns.json', 'r', encoding='utf-8') as f:
+    cols_info = json.load(f)
+
 ranges = pd.read_csv('feature_ranges.csv', index_col=0)
 
 # Настройки страницы
